@@ -1,0 +1,77 @@
+name: project-pilot
+x-service: &service
+  restart: unless-stopped
+  networks: [private]
+x-health: &health
+  interval: 10s
+  timeout: 5s
+  retries: 10
+
+services:
+  postgres-pgvector:
+    <<: *service
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: pilot
+      POSTGRES_USER: ${DB_USER:?set DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes: [ "postgres:/var/lib/postgresql/data" ]
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d pilot"]
+  rabbitmq:
+    <<: *service
+    image: rabbitmq:4-alpine
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: pilot
+      RABBITMQ_DEFAULT_PASS: ${BROKER_PASSWORD:?set BROKER_PASSWORD}
+    volumes: [ "rabbit-data:/var/lib/rabbitmq/mnesia" ]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "su-exec", "rabbitmq", "rabbitmq-diagnostics", "-q", "ping"]
+      start_period: 45s
+      timeout: 20s
+  redis:
+    <<: *service
+    image: redis:7-alpine
+    volumes: [ "redis:/data" ]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "redis-cli", "ping"]
+  project-pilot-backend:
+    <<: *service
+    build: .
+    ports: ["127.0.0.1:${PILOT_PORT:?set PILOT_PORT}:${PILOT_PORT}"]
+    environment:
+      BIND_ADDRESS: 0.0.0.0
+      PILOT_REDACT: ${PILOT_REDACT:-}
+      PILOT_CONTAINER: "true"
+      WEBHOOK_PATH: ${WEBHOOK_PATH:?set WEBHOOK_PATH}
+      WEBHOOK_MAX_BYTES: ${WEBHOOK_MAX_BYTES:-1048576}
+      SOURCE_EXCLUSIONS: ${SOURCE_EXCLUSIONS:-}
+      DOCUMENTATION_HOSTS: ${DOCUMENTATION_HOSTS:-}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: pilot
+      SPRING_RABBITMQ_PASSWORD: ${BROKER_PASSWORD}
+      SPRING_DATA_REDIS_HOST: redis
+      PROVIDER_ENCRYPTION_KEY: ${PROVIDER_ENCRYPTION_KEY:?set PROVIDER_ENCRYPTION_KEY}
+      PILOT_PORT: ${PILOT_PORT}
+      DB_URL: jdbc:postgresql://postgres-pgvector:5432/pilot
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    depends_on:
+      postgres-pgvector: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "curl -fsS http://localhost:$$PILOT_PORT/actuator/health"]
+networks:
+  private: {}
+volumes:
+  postgres: {}
+  rabbit-data: {}
+  redis: {}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340">
+<defs><linearGradient id="a" x2="1" y2=".4"><stop stop-color="#4223bd"/><stop offset=".55" stop-color="#7751ff"/><stop offset="1" stop-color="#aa91ff"/></linearGradient>
+<linearGradient id="b" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dedaff"/></linearGradient>
+<path id="plate" d="M151 92 266 29Q280 21 294 29L409 92Q424 101 409 110L294 173Q280 181 266 173L151 110Q136 101 151 92Z"/>
+<g id="slab"><use href="#plate" y="11" fill="url(#a)"/><use href="#plate" y="6" fill="url(#a)"/><use href="#plate" fill="url(#b)" stroke="#fff"/></g></defs>
+<g fill="none" stroke="#9782ef"><path d="m20 165 102-56 84 46M21 211l120-66 280 151 92-52M52 245l84-46 104 58M355 72l69-38 111 60M384 187l100-55 61 34M80 70l422 227" opacity=".65"/><path d="m75 179 206-115 206 115-206 115Z" stroke-dasharray="4 6"/></g>
+<g fill="#967aff" stroke="white" stroke-width="2"><circle cx="20" cy="165" r="5"/><circle cx="121" cy="109" r="5"/><circle cx="52" cy="245" r="5"/><circle cx="424" cy="34" r="5"/><circle cx="484" cy="132" r="5"/><circle cx="421" cy="296" r="5"/><circle cx="513" cy="244" r="5"/><circle cx="80" cy="70" r="5"/><circle cx="487" cy="179" r="5"/><circle cx="75" cy="179" r="5"/></g>
+<use href="#slab" y="126"/><use href="#plate" y="126" fill="url(#a)"/><use href="#slab" y="66"/><use href="#plate" y="66" fill="#9984ff" opacity=".45"/><use href="#slab"/>
+<path d="m255 74-46 8 17 26m108-14 17 26-46 8m-66 1 81-57" stroke="#663df1" stroke-width="11" stroke-linejoin="round" fill="none"/>
+<path stroke="white" stroke-width="4" d="m323 168 43-24m-43 90 43-24m-43 84 43-24"/></svg>

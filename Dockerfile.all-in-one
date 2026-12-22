@@ -1,0 +1,26 @@
+FROM pilot10/broker:candidate AS broker
+FROM pilot10/redis:candidate AS cache
+FROM pilot11/backend:candidate AS app
+FROM pilot10/postgres:candidate
+# Keep PostgreSQL's glibc environment separate from the Alpine executables.
+COPY --from=app /lib/ld-musl-* /lib/
+COPY --from=app /usr/lib/ /opt/musl/
+COPY --from=broker /usr/lib/ /opt/musl/
+COPY --from=broker /opt/ /opt/
+COPY --from=app /opt/java/ /opt/java/
+COPY --from=cache /usr/local/bin/redis-server /usr/local/bin/redis-server
+COPY --from=cache /usr/local/bin/redis-cli /usr/local/bin/redis-cli
+ENV PATH=/opt/java/openjdk/bin:/opt/rabbitmq/sbin:/opt/erlang/bin:$PATH \
+    RABBITMQ_HOME=/opt/rabbitmq JAVA_HOME=/opt/java/openjdk
+RUN set -eu; for loader in /lib/ld-musl-*.so.1; do \
+      echo /opt/musl > "/etc/$(basename "$loader" .so.1).path"; done; \
+    useradd -M -U -d /var/lib/rabbitmq rabbitmq; useradd -M -U -d /data redis; useradd -M -U -d /tmp pilotapp; \
+    mkdir -p /etc/rabbitmq /var/lib/rabbitmq /data; \
+    printf '%s\n' 'listeners.tcp.1 = 127.0.0.1:5672' 'distribution.listener.interface = 127.0.0.1' 'log.console = true' > /etc/rabbitmq/rabbitmq.conf; \
+    java -version; redis-server --version; redis-cli --version; erl +S 1 -noshell -eval 'halt().'
+COPY --from=app /app.jar /app.jar
+COPY all-in-one/*.sh /opt/pilot/
+RUN sed -i 's/\r$//' /opt/pilot/*.sh
+HEALTHCHECK --interval=10s --timeout=6s --start-period=180s --retries=5 CMD ["bash","/opt/pilot/health.sh"]
+ENTRYPOINT ["bash","/opt/pilot/start.sh"]
+CMD []

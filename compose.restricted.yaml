@@ -1,0 +1,13 @@
+# Use only in an isolated project with dedicated volumes.
+services:
+  postgres-pgvector:
+    image: pilot10/postgres:candidate
+  rabbitmq:
+    image: pilot10/broker:candidate
+  redis:
+    image: pilot10/redis:candidate
+  project-pilot-backend:
+    image: pilot10/backend:candidate
+networks:
+  private:
+    internal: true

@@ -1,0 +1,21 @@
+{
+  "version": "10.1",
+  "block": [
+    "^(?:\\.?(?:env|evn)(?:[._-].*)?|.*\\.(?:env|evn)(?:\\..*)?|\\.pilotignore|\\.gitignore|\\.npmrc|\\.yarnrc.*|\\.pypirc|\\.netrc|\\.docker|\\.kube|\\.gnupg|\\.azure|\\.config|\\.vault.*|\\.htpasswd|\\.gradle|.*\\.(?:cer|crt|der|keystore|p8|ppk|kdbx|tfstate|db|sqlite3?)|(?:.*[._-])?(?:private|passwords?|passwd|tokens?|auth[-_]?tokens?|api[-_]?keys?|service[-_]?account|keystore|local)(?:[._-].*)?|id_(?:ecdsa|dsa).*|google-services\\.json|googleService-info\\.plist|.*\\.tfvars(?:\\.json)?)$",
+    "^(?:\\.env.*|\\.evn.*|\\.ssh|\\.aws|\\.gcloud|\\.projectpilotignore|\\.git|\\.idea|\\.vscode|\\.pilot-backup.*|id_(?:rsa|ed25519).*|.*(?:credential|secret|tfstate).*|.*\\.(?:pem|key|pfx|p12|jks|dump|bak|sql\\.gz|kdb|gpg|ovpn)|(?:prod(?:uction)?|customer|patient|payroll)[._-]?(?:data|export|dump).*|(?:backup|dump|export)[._-].*|\\.pgpass|\\.git-credentials|\\.npmrc)$"
+  ],
+  "skip": [
+    "^(?:node[-_]?modules|bower_components|jspm_packages|\\.yarn|\\.pnpm(?:-store)?|\\.npm|\\.pnp\\..*|\\.m2|\\.mvn|\\.ivy2|\\.nuget|\\.virtualenvs?|virtualenv|dist-packages|__pypackages__|.*\\.(?:egg|dist)-info|\\.eggs|\\.nox|\\.ruff_cache|\\.vscode-test|\\.terraform|\\.dart_tool|pods|carthage|third[-_]?party|external[-_]?libs?|dependencies|deps|\\.cargo|\\.bundle|\\.parcel-cache|\\.turbo|\\.output|\\.angular|obj|wheels|.*\\.lock(?:\\.json)?|.*\\.(?:whl|egg|pyc|pyo|war|ear|aar|nupkg|so|dylib|tgz|gz|wasm))$",
+    "^(?:coverage|target|build|out|bin|dist|vendor|generated|\\.next|\\.nuxt|\\.venv|venv|env|__pycache__|site-packages|\\.tox|\\.pytest_cache|\\.mypy_cache|\\.cache|logs?|tmp|temp|.*\\.(?:log|tmp|class|jar|exe|dll|bin|png|jpg|zip|pdf|map|lock|vsix|o|bmp|gif|webp|mp[34]|7z|rar|tar|dat)|.*\\.min\\.(?:js|css)|.*\\.generated\\..*)$",
+    "^(?:package-lock\\.json|npm-shrinkwrap\\.json)$"
+  ],
+  "metadata": [
+    "^(?:package(?:-lock)?\\.json|npm-shrinkwrap\\.json|pnpm-(?:lock|workspace)\\.ya?ml|yarn\\.lock|bun\\.lockb?|composer\\.(?:json|lock)|pom\\.xml|(?:build|settings)\\.gradle(?:\\.kts)?|gradle\\.properties|libs\\.versions\\.toml|pyproject\\.toml|(?:requirements|constraints)(?:[._-].*)?\\.(?:txt|in)|pipfile(?:\\.lock)?|setup\\.(?:cfg|py)|environment\\.ya?ml|poetry\\.lock|uv\\.lock|go\\.(?:sum|mod)|cargo\\.toml|gemfile(?:\\.lock)?|packages\\.config|packages\\.lock\\.json|.*\\.csproj|pubspec\\.ya?ml)$",
+    "^(?:application(?:[-.].*)?\\.(?:properties|ya?ml)|bootstrap(?:[-.].*)?\\.(?:properties|ya?ml)|dockerfile(?:\\..*)?|(?:docker-)?compose(?:\\..*)?\\.ya?ml|\\.github|\\.gitlab-ci\\.ya?ml|jenkinsfile|.*\\.tf|.*\\.config\\.json)$"
+  ],
+  "sensitive": [
+    "(?:^|[\\s\"'_.+-])(?:[\\w-]{0,80}[_-])?(?:pass(?:word|wd)?|(?:client[_-]?)?secret|api[_-]?key|(?:access[_-]?|refresh[_-]?|auth[_-]?|bot[_-]?)?token|private[_-]?key)[\"']?\\s*[:=]\\s*[\"']?(?!\\$\\{|process\\.env\\.|os\\.getenv\\()[^\\s\"'\\x24{,;]+|authorization[\"']?\\s*[:=]\\s*[\"']?(?:basic|bearer)\\s+\\S+|\\b(?:github_pat_|xox[baprs]-|gh[opsur]_)[\\w-]{12,}",
+    "\\x00|PRIVATE KEY-----|\\b(?:sk-[\\w-]{20,}|AKIA[A-Z0-9]{16}|ghp_\\w{25,})|(?:password|api[_-]?key|access[_-]?token|secret)[\"']?\\s*[:=]\\s*[\"']?[^\\s\"'\\x24{][^\\s\"',;]{5,}|:\\/\\/[^\\s/:]+:[^\\s/@]+@",
+    "(?:\\beyJ[\\w_-]{6,}\\.[\\w-]{6,}\\.[\\w-]{6,}|\\bbearer\\s+[a-z0-9._~-]{12,}|(?:ssn|social.security.number|patient.id|card.number)[\"']?\\s*[:=]\\s*[\"']?[\\d -]{6,}|-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY|(?:postgresql?|mysql|mongodb)(?:\\+srv)?://[^\\s/]+@|(?:^|\\n)(?:-- (?:PostgreSQL|MySQL) database dump|COPY [^\\n]{1,128} FROM stdin))"
+  ]
+}

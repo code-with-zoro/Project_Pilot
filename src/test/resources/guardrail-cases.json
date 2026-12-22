@@ -1,0 +1,66 @@
+{
+  "BLOCK": [
+    ".env.test",
+    ".evn",
+    "x/.AWS/config",
+    "id_rsa",
+    "state.tfstate.backup",
+    "prod-export.csv",
+    "prod.pfx",
+    "a/credentials.json",
+    "a/key.kdbx",
+    ".ssh/config",
+    "id_ed25519",
+    "secrets.yaml",
+    "backup.sql",
+    "private.py",
+    "../other.ts",
+    "C:/path.java",
+    "a\\b.py",
+    "a/.git/config",
+    "x/./a.py",
+    "a//b"
+  ],
+  "SKIP": [
+    "node_modules/a.js",
+    "vendor/a.php",
+    "tmp/a.py",
+    "app.log",
+    "dist/a.js",
+    "foo.jar",
+    "build/b.java",
+    ".venv/x.py",
+    "package-lock.json",
+    "app.min.js"
+  ],
+  "METADATA_ONLY": [
+    "package.json",
+    "pom.xml",
+    "application-prod.yml",
+    "Dockerfile",
+    ".github/workflows/build.yml",
+    "requirements.txt"
+  ],
+  "ALLOW": [
+    "src/Order.java",
+    "ui/App.tsx",
+    "lib/core.py",
+    "src/lib.rs",
+    "README.md",
+    "tests/test_a.py"
+  ],
+  "unsafe": [
+    "-DB_PASSWORD=syntheticvalue",
+    "+Authorization: Bearer syntheticExample",
+    "-----BEGIN PRIVATE KEY-----",
+    "postgres://person:demo@localhost/test",
+    "patient_id: 12345678",
+    "ghp_syntheticExample0000000000000",
+    "-- PostgreSQL database dump"
+  ],
+  "safe": [
+    "export const value = 3",
+    "class Order {}",
+    "def add(a,b): return a+b"
+  ]
+}

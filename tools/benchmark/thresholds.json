@@ -1,0 +1,7 @@
+{
+  "minimumHeldCases":18,
+  "precision":0.8,"recall":0.8,"f1":0.8,"falsePositiveRateMax":0.1,"falseNegativeRateMax":0.2,
+  "dependencyPrecision":0.9,"dependencyRecall":0.85,"citationCorrectness":1,"citationRelevance":0.9,
+  "unsupportedRateMax":0.05,"categoryAccuracy":0.85,"validity":0.95,
+  "minimumF1Gain":0.05
+}

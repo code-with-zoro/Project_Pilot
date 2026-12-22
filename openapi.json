@@ -1,0 +1,6309 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "paths": {
+    "/api/v1/usage/prices": {
+      "put": {
+        "tags": [
+          "usage-controller"
+        ],
+        "summary": "usage / prices",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "prices",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Price"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Price"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/usage/limits": {
+      "put": {
+        "tags": [
+          "usage-controller"
+        ],
+        "summary": "usage / limits",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "limits",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Limits"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Limits"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reviews/{id}/findings/{finding}/resolution": {
+      "put": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / resolve",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "finding",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "resolved",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project}/risks/{id}/resolution": {
+      "put": {
+        "tags": [
+          "risk-controller"
+        ],
+        "summary": "risk / resolve risk",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "resolveRisk",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/retention": {
+      "get": {
+        "tags": [
+          "retention-controller"
+        ],
+        "summary": "retention / get",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Retention"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "retention-controller"
+        ],
+        "summary": "retention / set",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "set",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Retention"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Retention"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/provider": {
+      "put": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / select",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "select",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/memory": {
+      "get": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / knowledge",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "knowledge",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Knowledge"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / update",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decisions"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Knowledge"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/ai-policy": {
+      "get": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / policy",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "policy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / policy",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "policy_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Policy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/documents/{id}/priority": {
+      "put": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / update priority",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "updatePriority",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriorityChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/work/{kind}/{id}/replay-intake": {
+      "post": {
+        "tags": [
+          "work-controller"
+        ],
+        "summary": "work / replay intake",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "replayIntake",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "REVIEW",
+                "DOCUMENT",
+                "IMPACT",
+                "SUMMARY"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/work/{kind}/{id}/recover": {
+      "post": {
+        "tags": [
+          "work-controller"
+        ],
+        "summary": "work / recover",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "recover",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "REVIEW",
+                "DOCUMENT",
+                "IMPACT",
+                "SUMMARY"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/work/{kind}/{id}/cancel": {
+      "post": {
+        "tags": [
+          "work-controller"
+        ],
+        "summary": "work / cancel",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "REVIEW",
+                "DOCUMENT",
+                "IMPACT",
+                "SUMMARY"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reviews/{id}/retry": {
+      "post": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / retry",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Acceptance does not imply completion. Poll the resource or follow project events.",
+        "operationId": "retry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/providers": {
+      "get": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / list",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProviderView"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / create",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Create"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/providers/{id}/test": {
+      "post": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / test",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "test",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Probe"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects": {
+      "get": {
+        "tags": [
+          "project-controller"
+        ],
+        "summary": "project / list",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "list_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Project"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "project-controller"
+        ],
+        "summary": "project / create",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/reviews": {
+      "get": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / reviews",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "reviews",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Review"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / request",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Acceptance does not imply completion. Poll the resource or follow project events.",
+        "operationId": "request",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/retention/purge": {
+      "post": {
+        "tags": [
+          "retention-controller"
+        ],
+        "summary": "retention / purge",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "purge",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Erase-Project-Content",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/integrations": {
+      "get": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / list",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "list_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / create",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "create_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Workspace"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Issued"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/impact-analysis": {
+      "post": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / impact",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Acceptance does not imply completion. Poll the resource or follow project events.",
+        "operationId": "impact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Impact"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/documents/url": {
+      "post": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / pages",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Acceptance does not imply completion. Poll the resource or follow project events.",
+        "operationId": "pages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pages"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Document"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/documents/upload": {
+      "post": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / upload",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Acceptance does not imply completion. Poll the resource or follow project events.",
+        "operationId": "upload",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "framework",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "NORMAL",
+              "enum": [
+                "HIGH",
+                "NORMAL",
+                "LOW",
+                "DISABLED"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/documents/preview": {
+      "post": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / preview",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "preview",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Citation"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/conversations": {
+      "get": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / list",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "list_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Conversation"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / create",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "create_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateChat"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Conversation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/{id}/rotate-token": {
+      "post": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / rotate",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "rotate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Issued"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/heartbeat": {
+      "post": {
+        "tags": [
+          "webhook-controller"
+        ],
+        "summary": "webhook / heartbeat",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "heartbeat",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "integration": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/handshake": {
+      "post": {
+        "tags": [
+          "webhook-controller"
+        ],
+        "summary": "webhook / handshake",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "handshake",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "integration": []
+          }
+        ]
+      }
+    },
+    "/api/v1/documents/{id}/reindex": {
+      "post": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / reindex",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Acceptance does not imply completion. Poll the resource or follow project events.",
+        "operationId": "reindex",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/conversations/{id}/stream": {
+      "post": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / stream",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. SSE, see API_GUIDE.md for event names and reconnect semantics.",
+        "operationId": "stream",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/SseEmitter"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/conversations/{id}/messages": {
+      "get": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / history",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "history",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ChatLine"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / ask",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "ask",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "summary": "auth / register",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tokens"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "summary": "auth / refresh",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "refresh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Refresh"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tokens"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "summary": "auth / login",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tokens"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/providers/{id}": {
+      "delete": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / delete",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "provider-controller"
+        ],
+        "summary": "provider / update",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "update_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Settings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}": {
+      "get": {
+        "tags": [
+          "project-controller"
+        ],
+        "summary": "project / get",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "get_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "project-controller"
+        ],
+        "summary": "project / delete",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "project-controller"
+        ],
+        "summary": "project / rename",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "rename",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/work/{kind}/{id}": {
+      "get": {
+        "tags": [
+          "work-controller"
+        ],
+        "summary": "work / history",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "history_1",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "REVIEW",
+                "DOCUMENT",
+                "IMPACT",
+                "SUMMARY"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/usage": {
+      "get": {
+        "tags": [
+          "usage-controller"
+        ],
+        "summary": "usage / history",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Zero-based pages of up to 50 rows.",
+        "operationId": "history_2",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/usage/summary": {
+      "get": {
+        "tags": [
+          "usage-controller"
+        ],
+        "summary": "usage / summary",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "summary",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reviews/{id}": {
+      "get": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / review",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reviews/{id}/findings": {
+      "get": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / findings",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "findings",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/JsonNode"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project}/risks": {
+      "get": {
+        "tags": [
+          "risk-controller"
+        ],
+        "summary": "risk / risk history",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Zero-based pages of up to 50 rows.",
+        "operationId": "riskHistory",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JsonNode"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project}/risks/summary": {
+      "get": {
+        "tags": [
+          "risk-controller"
+        ],
+        "summary": "risk / risk summary",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "riskSummary",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{project}/risks/compare": {
+      "get": {
+        "tags": [
+          "risk-controller"
+        ],
+        "summary": "risk / compare risks",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "compareRisks",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fileId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/files": {
+      "get": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / files",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "files",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FileRow"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/events/stream": {
+      "get": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / stream",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. SSE, see API_GUIDE.md for event names and reconnect semantics.",
+        "operationId": "stream_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Last-Event-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/SseEmitter"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/projects/{id}/documents": {
+      "get": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / documents",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "documents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Document"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/{id}/status": {
+      "get": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / status",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/impact-analysis/{id}": {
+      "get": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / report",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "report",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/{id}": {
+      "get": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / latest",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "latest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/{id}/history": {
+      "get": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / history",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Zero-based pages of up to 50 rows.",
+        "operationId": "history_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Snapshot"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/{id}/history/{revision}": {
+      "get": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / version",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "version",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/{id}/dependencies": {
+      "get": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / dependencies",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "dependencies",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/documents/{id}/status": {
+      "get": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / status",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "status_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/code-events/{id}": {
+      "get": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / progress",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "progress",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integrations/{id}": {
+      "delete": {
+        "tags": [
+          "integration-controller"
+        ],
+        "summary": "integration / revoke",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/documents/{id}": {
+      "delete": {
+        "tags": [
+          "analysis-controller"
+        ],
+        "summary": "analysis / delete",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/conversations/{id}": {
+      "delete": {
+        "tags": [
+          "intelligence-controller"
+        ],
+        "summary": "intelligence / delete",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account.",
+        "operationId": "delete_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/{webhookPath}": {
+      "post": {
+        "tags": [
+          "webhook-controller"
+        ],
+        "summary": "webhook / receive",
+        "description": "Use the parameter constraints and body schema below. IDs must belong to the authenticated account. Acceptance does not imply completion. Poll the resource or follow project events.",
+        "operationId": "receive",
+        "parameters": [
+          {
+            "name": "webhookPath",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Template only. Use the entire webhookUrl returned by handshake, including nested path segments."
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing or invalid authentication"
+          },
+          "403": {
+            "description": "Policy denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "413": {
+            "description": "Size or context limit"
+          },
+          "422": {
+            "description": "Invalid evidence or output"
+          },
+          "429": {
+            "description": "Rate or usage limit"
+          },
+          "502": {
+            "description": "Provider error"
+          },
+          "503": {
+            "description": "Service unavailable"
+          }
+        },
+        "security": [
+          {
+            "integration": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Price": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "OPENAI",
+              "GEMINI",
+              "CLAUDE",
+              "GROQ",
+              "OLLAMA",
+              "LOCAL_OPENAI"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 0
+          },
+          "inputRate": {
+            "type": "number"
+          },
+          "outputRate": {
+            "type": "number"
+          },
+          "contextTokens": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2000000,
+            "minimum": 512
+          }
+        },
+        "required": [
+          "inputRate",
+          "model",
+          "outputRate",
+          "provider"
+        ]
+      },
+      "Limits": {
+        "type": "object",
+        "properties": {
+          "dailyTokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "monthlyTokens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "dailyUsd": {
+            "type": "number"
+          },
+          "monthlyUsd": {
+            "type": "number"
+          },
+          "maxTokens": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "concurrent": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 1000,
+            "minimum": 1
+          },
+          "requestsPerMinute": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "dailyEmbeddings": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          }
+        }
+      },
+      "Retention": {
+        "type": "object",
+        "properties": {
+          "historyDays": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "documentDays": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "chatDays": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "memoryDays": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "quotaBytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1024
+          }
+        }
+      },
+      "Selection": {
+        "type": "object",
+        "properties": {
+          "providerId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "providerId"
+        ]
+      },
+      "ProviderView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "OPENAI",
+              "GEMINI",
+              "CLAUDE",
+              "GROQ",
+              "OLLAMA",
+              "LOCAL_OPENAI"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "CHAT",
+              "EMBEDDING"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "baseUrl": {
+            "type": "string"
+          },
+          "hasKey": {
+            "type": "boolean"
+          },
+          "temperature": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxTokens": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "selected": {
+            "type": "boolean"
+          },
+          "external": {
+            "type": "boolean"
+          },
+          "supportsEmbeddings": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Decisions": {
+        "type": "object",
+        "properties": {
+          "decisions": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "decisions"
+        ]
+      },
+      "Knowledge": {
+        "type": "object",
+        "properties": {
+          "decisions": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "summaryState": {
+            "type": "string"
+          }
+        }
+      },
+      "Policy": {
+        "type": "object",
+        "properties": {
+          "localOnly": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "OFFLINE",
+              "LOCAL_WITH_DOCS",
+              "HOSTED"
+            ]
+          }
+        }
+      },
+      "PriorityChange": {
+        "type": "object",
+        "properties": {
+          "priority": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "NORMAL",
+              "LOW",
+              "DISABLED"
+            ]
+          }
+        },
+        "required": [
+          "priority"
+        ]
+      },
+      "Document": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "frameworkVersion": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contentHash": {
+            "type": "string"
+          },
+          "chunkCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "indexedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "failure": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "activeGeneration": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priority": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeEvent": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "WORKSPACE_CONNECTED",
+              "HEARTBEAT",
+              "WORKSPACE_SYNC",
+              "FILE_CREATED",
+              "FILE_SAVED",
+              "FILE_RENAMED",
+              "FILE_DELETED",
+              "MANUAL_REVIEW_REQUESTED"
+            ]
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspaceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "previousFilePath": {
+            "type": "string"
+          },
+          "fileVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "language": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "contentHash": {
+            "type": "string"
+          },
+          "previousContentHash": {
+            "type": "string"
+          },
+          "diff": {
+            "type": "string"
+          },
+          "changedSymbols": {
+            "type": "array",
+            "items": {}
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            }
+          },
+          "relatedFiles": {
+            "type": "array",
+            "items": {}
+          },
+          "referenceCoverage": {
+            "type": "string"
+          },
+          "inventoryMode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventId",
+          "eventType",
+          "projectId",
+          "timestamp",
+          "workspaceId"
+        ]
+      },
+      "Reference": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "symbolId": {
+            "type": "string"
+          },
+          "caller": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "startLine": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "endLine": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "referenceType": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          }
+        }
+      },
+      "Ack": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string"
+          },
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "outcome": {
+            "type": "string"
+          }
+        }
+      },
+      "JsonNode": {},
+      "Review": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fileId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "snapshotId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requestedRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reviewMode": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "failure": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "result": {
+            "$ref": "#/components/schemas/JsonNode"
+          }
+        }
+      },
+      "Create": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "OPENAI",
+              "GEMINI",
+              "CLAUDE",
+              "GROQ",
+              "OLLAMA",
+              "LOCAL_OPENAI"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "CHAT",
+              "EMBEDDING"
+            ]
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          }
+        },
+        "required": [
+          "projectId",
+          "provider",
+          "purpose",
+          "settings"
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 0
+          },
+          "baseUrl": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 0
+          },
+          "apiKey": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 0,
+            "writeOnly": true
+          },
+          "temperature": {
+            "type": "number",
+            "format": "double",
+            "maximum": 2,
+            "minimum": 0
+          },
+          "clearTemperature": {
+            "type": "boolean"
+          },
+          "maxTokens": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 131072,
+            "minimum": 1
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 120,
+            "minimum": 1
+          }
+        }
+      },
+      "Probe": {
+        "type": "object",
+        "properties": {
+          "connected": {
+            "type": "boolean"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dimensions": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ProjectInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Request": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "QUICK_REVIEW",
+              "DEEP_REVIEW",
+              "SECURITY_REVIEW",
+              "PERFORMANCE_REVIEW",
+              "ARCHITECTURE_REVIEW",
+              "IMPACT_ANALYSIS",
+              "CODE_EXPLANATION"
+            ]
+          }
+        },
+        "required": [
+          "fileId",
+          "mode"
+        ]
+      },
+      "Workspace": {
+        "type": "object",
+        "properties": {
+          "workspaceId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "workspaceId"
+        ]
+      },
+      "Issued": {
+        "type": "object",
+        "properties": {
+          "connection": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "integrationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspaceId": {
+            "type": "string"
+          },
+          "webhookUrl": {
+            "type": "string"
+          },
+          "connectionStatus": {
+            "type": "string"
+          },
+          "lastHeartbeat": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastReceivedEvent": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastConnectionError": {
+            "type": "string"
+          },
+          "networkMode": {
+            "type": "string"
+          },
+          "policyVersion": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revoked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Impact": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxDepth": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 8,
+            "minimum": 1
+          },
+          "maxEdges": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 500,
+            "minimum": 1
+          },
+          "aiReasoning": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fileId"
+        ]
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fileId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "snapshotId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/JsonNode"
+          },
+          "result": {
+            "$ref": "#/components/schemas/JsonNode"
+          },
+          "failure": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Pages": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 2048,
+              "minLength": 0
+            },
+            "maxItems": 10,
+            "minItems": 0
+          },
+          "framework": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 0
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "NORMAL",
+              "LOW",
+              "DISABLED"
+            ]
+          }
+        },
+        "required": [
+          "urls"
+        ]
+      },
+      "Preview": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "Citation": {
+        "type": "object",
+        "properties": {
+          "chunkId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "documentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "framework": {
+            "type": "string"
+          },
+          "frameworkVersion": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "ordinal": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contentHash": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "indexedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "freshness": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateChat": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "Conversation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Pair": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspaceId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "projectId",
+          "workspaceId"
+        ]
+      },
+      "Ask": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 6000,
+            "minLength": 0
+          },
+          "fileId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "SseEmitter": {
+        "type": "object",
+        "properties": {
+          "timeout": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Credentials": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 254,
+            "minLength": 0
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Tokens": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Refresh": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "limits": {
+            "$ref": "#/components/schemas/Limits"
+          },
+          "requestsToday": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chargedToday": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chargedMonth": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "remainingToday": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "remainingMonth": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "active": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastMinute": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "embeddingsToday": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chargedUsdToday": {
+            "type": "number"
+          },
+          "chargedUsdMonth": {
+            "type": "number"
+          },
+          "remainingUsdToday": {
+            "type": "number"
+          },
+          "remainingUsdMonth": {
+            "type": "number"
+          },
+          "estimatedMonth": {
+            "type": "number"
+          },
+          "unknownCostMonth": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unknownTokensMonth": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "FileRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "integrationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "path": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "deleted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "path": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "sourceText": {
+            "type": "string"
+          }
+        }
+      },
+      "ChatLine": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Progress": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "dispatch": {
+            "type": "string"
+          },
+          "review": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "integration": {
+        "type": "apiKey",
+        "name": "X-Integration-Token",
+        "in": "header"
+      },
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

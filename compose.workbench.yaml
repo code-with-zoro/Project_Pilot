@@ -1,0 +1,16 @@
+name: project-pilot-workbench
+services:
+  postgres-pgvector:
+    image: pilot10/postgres:candidate
+  redis:
+    image: pilot10/redis:candidate
+  rabbitmq:
+    image: pilot10/broker:candidate
+    environment:
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2"
+  project-pilot-backend:
+    image: pilot11/backend:candidate
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -Xmx512m"
+    healthcheck:
+      retries: 45
